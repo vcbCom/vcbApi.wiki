@@ -1,4 +1,16 @@
-## 质押借USDT申请初始化
+# 质押借USDT相关接口
+| 接口名称 | 请求方法   | 访问方式| 类型  |描述|需要验签
+| ---|---| ---- | ---- |---- | ---  |
+| 借币申请初始化 | [/v1/api/kushen/loan/apply/init](#借币申请初始化)|API|POST  Content-Type:application-json|借币申请初始化|Y|
+| 借币申请 | [/v1/api/kushen/loan/apply](#借币申请)|API|POST Content-Type:application-json|借币申请|Y|
+| 用户还款 | [/v1/api/kushen/loan/return](#用户还款)|API|POST Content-Type:application-json|用户还款|Y|
+| 追加保证金 | [/v1/api/kushen/loan/deposit/add](#追加保证金)|API|POST Content-Type:application-json|追加保证金|Y|
+| 取消订单 | [/v1/api/kushen/loan/cancel](#取消订单)|API|POST Content-Type:application-json|取消订单|Y|
+| 订单搜索 | [/v1/api/kushen/loan/list](#订单搜索)|API|POST Content-Type:application-json|订单搜索|Y|
+| 订单详情 | [/v1/api/kushen/loan/detail](#订单详情)|API|POST Content-Type:application-json|订单详情|Y|
+
+
+## <a name="借币申请初始化">借币申请初始化</a>
 
 ```
 POST /v1/api/kushen/loan/apply/init
@@ -61,7 +73,7 @@ POST /v1/api/kushen/loan/apply/init
 }
 ```
 
-## 质押借USDT申请
+## <a name="借币申请">借币申请</a>
 
 ```
 POST /v1/api/kushen/loan/apply
@@ -107,7 +119,7 @@ POST /v1/api/kushen/loan/apply
 ```
 
 
-## 质押借USDT订单还款
+## <a name="用户还款">用户还款</a>
 
 ```
 POST /v1/api/kushen/loan/return
@@ -144,7 +156,7 @@ POST /v1/api/kushen/loan/return
 }
 ```
 
-## 质押借USDT订单追加保证金
+## <a name="追加保证金">追加保证金</a>
 
 ```
 POST /v1/api/kushen/loan/deposit/add
@@ -181,7 +193,7 @@ POST /v1/api/kushen/loan/deposit/add
 }
 ```
 
-## 质押借USDT订单取消
+## <a name="取消订单">取消订单</a>
 
 ```
 POST /v1/api/kushen/loan/cancel
@@ -216,7 +228,7 @@ POST /v1/api/kushen/loan/cancel
 }
 ```
 
-## 质押借USDT订单订单搜索
+## <a name="订单搜索">订单搜索</a>
 
 ```
 POST /v1/api/kushen/loan/list
@@ -331,7 +343,7 @@ POST /v1/api/kushen/loan/list
 }
 ```
 
-## 质押借USDT订单详情
+## <a name="订单详情">订单详情</a>
 
 ```
 POST /v1/api/kushen/loan/detail
