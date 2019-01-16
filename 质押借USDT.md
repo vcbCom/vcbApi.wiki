@@ -19,6 +19,7 @@ POST /v1/api/kushen/loan/apply/init
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
 |varietyCode|是|string|质押币种编码||btc|
+|mobile|是|string|手机|||
 
 ### 响应数据:
 
@@ -50,7 +51,8 @@ POST /v1/api/kushen/loan/apply/init
 ### 请求示例:
 ```
 {
-    "varietyCode":"btc"
+    "varietyCode":"btc",
+    "mobile":"1731"
 }
 ```
 ### 响应示例:
