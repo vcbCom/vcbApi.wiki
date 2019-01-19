@@ -37,7 +37,7 @@ POST /v1/api/kushen/loan/apply/init
 |interestRatePercent|string|百分比 0.1|
 |loanPrice|string|质押价格:1个币借多少USDT|
 |minLoanDays|int|最小借款天数|
-|minLoanInterestPercent|string|0.3|
+|minLoanInterestPercent|string|最小利息百分比 0.3|
 |price|string|1个币对应USDT的市价|
 |varietyList|list|允许质押的币种列表|
 
