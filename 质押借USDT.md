@@ -114,7 +114,7 @@ POST /v1/api/kushen/loan/apply
 ### 响应示例:
 ```
 {
-    "body":null,
+    "body": "JD111111",
     "code": 200,
     "msg": null
 }
