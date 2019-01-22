@@ -368,109 +368,84 @@ POST /v1/api/kushen/loan/detail
 
 |参数名称|类型|描述
 |---|----|----|
-|loanInfo|json|订单信息|
-|addRecords|list|质押物追加记录|
-|repayRecords|list|用户还款记录|
-|forceRecord|json|平仓信息|
-
-**平仓信息forceRecord**
-
-|参数名称|类型|描述
-|---|----|----|
-|forceCreateTime|timestamp|系统平仓时间|
-|forceClearCreateTime|timestamp|后台平仓清算时间|
-|forceClearAmount|string|平仓数量|
-|forceClearPrice|string|平仓价格|
-|depositResidualAmount|string|抵押币种剩余数量|
-|loanResidualAmount|string|借贷币种剩余数量|
-
-**用户还款记录repayRecords**
-
-|参数名称|类型|描述
-|---|----|----|
-|createTime|timestamp|追加时间|
-|amount|string|金额|
-
-**质押物追加记录addRecords**
-
-|参数名称|类型|描述
-|---|----|----|
-|createTime|timestamp|追加时间|
-|amount|string|金额|
-
-**订单信息loanInfo**
-
-|参数名称|类型|描述
-|---|----|----|
 |loanSn|string|订单号|
-|status|int|订单状态|
-|riskLevel|int|风险级别|
-|riskType|int|风险类型|
-|auditStatus|int|审核状态|
-|forceStatus|int|风控状态|
-|createTime|timestamp|申请时间|
-|startDate|timestamp|开始时间|
-|endDate|timestamp|借款结束时间|
-|finishDate|timestamp|订单完成时间|
-|depositVarietyCode|string|抵押币种编码|
-|loanVarietyCode|string|借款币种代码|
-|depositAmount|string|抵押金额|
-|loanAmount|string|借款金额|
-|shouldReturnTotal|string|应还总额|
-|returnInterest|string|应还利息|
-|withoutReturnTotal|string|未还总额|
-|riskRate|string|风险比率|
+|depositVarietyCode|string|质押币种编码|
+|depositAmount|string|质押金额|
+|depositVarietyPrice|string|质押价格|
+|depositForcePrice|string|强制平仓价格|
+|riskRate|string|风险率|
+|riskRateLevel|int|风险等级1 2 3 4 5|
 |riskRateLabel|string|风险比率对应的文字|
+|loanDay|int|借款天数|
+|createTime|timestamp|申请时间|
+|startDate|timestamp|借款开始时间|
+|endDate|timestamp|借款到期时间|
+|finishDate|timestamp|订单结束时间|
+|loanVarietyCode|string|借款币种代码|
+|loanAmount|string|借款金额|
+|returnInterest|string|应还利息|
+|loanInterest|string|借款利率|
+|loanInterestPercent|string|借款利率百分比|
+|allReturnTotal|string|本息合计|
+|returnedTotal|string|已还总额|
+|shouldReturnTotal|string|应还总额|
+|status|int|订单状态 1申请中 2待还款 3已完成 4已完成取消（用户取消 平台取消）5已完成平仓中 6已完成已平仓|
+|cancelType|int|取消类型 1用户取消 2平台取消|
+|recordList|List|还款记录|
+
+**还款记录recordList**
+
+|参数名称|类型|描述
+|---|----|----|
+|createTime|timestamp|创建时间|
+|varietyCode|string|币种|
+|amount|string|数量|
+|forceClearTotal|timestamp|平仓总额|
+|forceClearPrice|string|平仓价格|
+|forceClearAmount|string|平仓数量|
+|forceRemainDepositAmount|string|平仓剩余质押数量|
+|forceRemainLoanAmount|string|平仓剩余借款数量|
+
 
 ### 请求示例:
 ```
 {
     "mobile":"17316227689",
-    "depositVarietyCode":"btc",
-    "depositAmount":"0.5",
-    "loanAmount":"1000"
+    "loanSn":"JC222222"
 }
 ```
 ### 响应示例:
 ```
 {
     "body":{
-        "loanInfo":{
-            "loanSn":"L00126",
-            "status":2,
-            "riskType":0,
-            "riskLevel":0,
-            "auditStatus":1,
-            "forceStatus":1,
-            "createTime":1547194161,
-            "startDate":1547194161,
-            "endDate":1547194161,
-            "finishDate":1547194161,
-            "depositVarietyCode":"btc",
-            "loanVarietyCode":"usdt",
-            "depositAmount":"1.200",
-            "loanAmount":"53241",
-            "shouldReturnTotal":"53300",
-            "withoutReturnTotal":"59",
-            "riskRate":"0.75",
-            "riskRateLabel":"中等风险"
-        },
-        "addRecords":[{
+        "loanSn":"L00126",
+        "status":2,
+        "cancelType":null,
+        "createTime":1547194161,
+        "startDate":1547194161,
+        "endDate":1547194161,
+        "finishDate":1547194161,
+        "depositVarietyCode":"btc",
+        "loanVarietyCode":"usdt",
+        "depositAmount":"1.200",
+        "depositVarietyPrice":"6000",
+        "depositForcePrice":"3000",
+        "loanDay":15,
+        "returnInterest":"100",
+        "loanInterest":"0.001",
+        "loanInterestPercent":"0.1",
+        "loanAmount":"53241",
+        "allReturnTotal":"53341,
+        "returnedTotal":"0",
+        "shouldReturnTotal":"53341",
+        "riskRate":"0.33",
+        "riskRateLabel":"中等风险",
+        "riskRateLevel":3,
+        "recordList":[{
             "createTime":1547261380,
-            "amount":"12.02"
-        }],
-        "repayRecords":[{
-            "createTime":1547261380,
-            "amount":"12.02"
-        }],
-        "repayRecords":{
-            "forceCreateTime":1547261380,
-            "forceClearCreateTime":1547261380,
-            "forceClearAmount":"0.75",
-            "forceClearPrice":"0.75",
-            "depositResidualAmount":"0.75",
-            "loanResidualAmount":"0.75"
-        }
+            "amount":"12.02",
+            "varietyCode":"usdt"
+        }]
     },
     "code": 200,
     "msg": null
