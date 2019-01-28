@@ -19,7 +19,7 @@ POST /v1/api/kushen/loan/apply/init
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
 |varietyCode|是|string|质押币种编码||btc|
-|mobile|是|string|手机|||
+|openid|是|string|第三方id|||
 
 ### 响应数据:
 
@@ -52,7 +52,7 @@ POST /v1/api/kushen/loan/apply/init
 ```
 {
     "varietyCode":"btc",
-    "mobile":"1731"
+    "openid":"1731"
 }
 ```
 ### 响应示例:
@@ -86,6 +86,7 @@ POST /v1/api/kushen/loan/apply
 |depositVarietyCode|是|string|质押币种编码||btc...|
 |depositAmount|是|string|质押币种金额||
 |loanAmount|是|string|借款金额|||
+|openid|是|string|第三方id|||
 |mobile|是|string|手机|||
 
 ### 响应数据:
@@ -106,6 +107,7 @@ POST /v1/api/kushen/loan/apply
 ```
 {   
     "mobile":"17316227689",
+    "openid":"1731",
     "depositVarietyCode":"btc",
     "depositAmount":"0.5",
     "loanAmount":"1000"
@@ -131,7 +133,7 @@ POST /v1/api/kushen/loan/return
 |---|---|----|----|---|---|
 |amount|是|string|还款数量||
 |loanSn|是|string|订单号|||
-|mobile|是|string|手机|||
+|openid|是|string|第三方id|||
 
 ### 响应数据:
 
@@ -144,7 +146,7 @@ POST /v1/api/kushen/loan/return
 ### 请求示例:
 ```
 {   
-    "mobile":"17316227689",
+    "openid":"17316227689",
     "loanSn":"L123456",
     "amount":"0.5"
 }
@@ -168,7 +170,7 @@ POST /v1/api/kushen/loan/deposit/add
 |---|---|----|----|---|---|
 |amount|是|string|还款数量||
 |loanSn|是|string|订单号|||
-|mobile|是|string|手机|||
+|openid|是|string|第三方id|||
 
 ### 响应数据:
 
@@ -181,7 +183,7 @@ POST /v1/api/kushen/loan/deposit/add
 ### 请求示例:
 ```
 {   
-    "mobile":"17316227689",
+    "openid":"1731",
     "loanSn":"L123456",
     "amount":"0.5"
 }
@@ -204,7 +206,7 @@ POST /v1/api/kushen/loan/cancel
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
 |loanSn|是|string|订单号|||
-|mobile|是|string|手机|||
+|openid|是|string|第三方id|||
 
 ### 响应数据:
 
@@ -217,7 +219,7 @@ POST /v1/api/kushen/loan/cancel
 ### 请求示例:
 ```
 {   
-    "mobile":"17316227689",
+    "openid":"1731",
     "loanSn":"L123456"
 }
 ```
@@ -238,7 +240,7 @@ POST /v1/api/kushen/loan/list
 ### 请求参数:
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
-|mobile|是|string|手机|||
+|openid|是|string|第三方id|||
 |depositVarietyCode|string|抵押币种|
 |status|否|int|订单状态||1-6|
 |loanSn|否|string|订单号|||
@@ -314,7 +316,7 @@ POST /v1/api/kushen/loan/list
 ### 请求示例:
 ```
 {
-    "mobile":"17316227689",
+    "openid":"1731",
     "pageNumber":"1",
     "pageSize":"20"
 }
@@ -369,7 +371,7 @@ POST /v1/api/kushen/loan/detail
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
 |loanSn|是|string|订单号|||
-|mobile|是|string|手机|||
+|openid|是|string|第三方id|||
 
 ### 响应数据:
 
@@ -426,7 +428,7 @@ POST /v1/api/kushen/loan/detail
 ### 请求示例:
 ```
 {
-    "mobile":"17316227689",
+    "openid":"1731,
     "loanSn":"JC222222"
 }
 ```
