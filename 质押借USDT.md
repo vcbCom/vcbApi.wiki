@@ -72,14 +72,9 @@ POST /v1/api/kushen/loan/apply
 |参数名称|是否必须|类型|描述
 |---|---|----|----|
 |code|是|int|调用状态，成功 code = 200 |
-|body|是|json| 消息体 |
+|body|是|string| 借贷订单号 |
 |msg |否|string| 错误信息|
 
-**body的数据**
-
-|参数名称|类型|描述
-|---|----|----|
-|loanSn|string|利率小数0.001|
 
 ### 请求示例:
 ```
