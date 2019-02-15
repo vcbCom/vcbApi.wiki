@@ -1,7 +1,7 @@
 # 质押借USDT相关接口
 | 接口名称 | 请求方法   | 访问方式| 类型  |描述|需要验签
 | ---|---| ---- | ---- |---- | ---  |
-| 允许质押的币种 | [/v1/api/kushen/loan/variety/list](#借币申请初始化)|API|POST  Content-Type:application-json|允许质押的币种|Y|
+| 允许质押的币种 | [/v1/api/kushen/loan/variety/list](#允许质押的币种)|API|POST  Content-Type:application-json|允许质押的币种|Y|
 | 借币申请初始化 | [/v1/api/kushen/loan/apply/init](#借币申请初始化)|API|POST  Content-Type:application-json|借币申请初始化|Y|
 | 借币申请 | [/v1/api/kushen/loan/apply](#借币申请)|API|POST Content-Type:application-json|借币申请|Y|
 | 用户还款 | [/v1/api/kushen/loan/return](#用户还款)|API|POST Content-Type:application-json|用户还款|Y|
@@ -448,3 +448,5 @@ POST /v1/api/kushen/loan/detail
     "msg": null
 }
 ```
+
+
