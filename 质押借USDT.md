@@ -1,6 +1,7 @@
 # 质押借USDT相关接口
 | 接口名称 | 请求方法   | 访问方式| 类型  |描述|需要验签
 | ---|---| ---- | ---- |---- | ---  |
+| 允许质押的币种 | [/v1/api/kushen/loan/variety/list](#借币申请初始化)|API|POST  Content-Type:application-json|允许质押的币种|Y|
 | 借币申请初始化 | [/v1/api/kushen/loan/apply/init](#借币申请初始化)|API|POST  Content-Type:application-json|借币申请初始化|Y|
 | 借币申请 | [/v1/api/kushen/loan/apply](#借币申请)|API|POST Content-Type:application-json|借币申请|Y|
 | 用户还款 | [/v1/api/kushen/loan/return](#用户还款)|API|POST Content-Type:application-json|用户还款|Y|
@@ -10,38 +11,25 @@
 | 订单详情 | [/v1/api/kushen/loan/detail](#订单详情)|API|POST Content-Type:application-json|订单详情|Y|
 
 
-## <a name="借币申请初始化">借币申请初始化</a>
+
+## <a name="允许质押的币种">允许质押的币种</a>
 
 ```
-POST /v1/api/kushen/loan/apply/init
+POST /v1/api/kushen/loan/variety/list
 ```
 ### 请求参数:
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
-|varietyCode|是|string|质押币种编码||btc|
-|openid|是|string|第三方id|||
 
 ### 响应数据:
 
 |参数名称|是否必须|类型|描述
 |---|---|----|----|
 |code|是|int|调用状态，成功 code = 200 |
-|body|是|json| 消息体 |
+|body|是|list| 消息体 |
 |msg |否|string| 错误信息|
 
 **body的数据**
-
-|参数名称|类型|描述
-|---|----|----|
-|interestRate|string|利率小数0.001|
-|interestRatePercent|string|百分比 0.1|
-|loanPrice|string|质押价格:1个币借多少USDT|
-|minLoanDays|int|最小借款天数|
-|minLoanInterestPercent|string|最小利息百分比 0.3|
-|price|string|1个币对应USDT的市价|
-|varietyList|list|允许质押的币种列表|
-
-**允许质押的币种列表**
 
 |参数名称|类型|描述
 |---|----|----|
@@ -51,25 +39,15 @@ POST /v1/api/kushen/loan/apply/init
 ### 请求示例:
 ```
 {
-    "varietyCode":"btc",
-    "openid":"1731"
 }
 ```
 ### 响应示例:
 ```
 {
-    "body":{
-        "interestRate":"0.001",
-        "interestRatePercent":"0.100",
-        "loanPrice":"1787.4800000000000000",
-        "minLoanDays":3,
-        "minLoanInterestPercent":"0.30",
-        "price":"3574.9600000000",
-        "varietyList":[{
-            "name":"比特币",
-            "varietyCode":"btc"
-        }]
-    },
+    "body":[{
+        "name":"比特币",
+        "varietyCode":"btc"
+    }],
     "code": 200,
     "msg": null
 }
@@ -470,5 +448,3 @@ POST /v1/api/kushen/loan/detail
     "msg": null
 }
 ```
-
-
