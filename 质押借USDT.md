@@ -214,7 +214,7 @@ POST /v1/api/kushen/loan/list
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
 |openid|是|string|第三方id|||
-|depositVarietyCode|string|抵押币种|
+|depositVarietyCode|否|string|抵押币种|
 |status|否|int|订单状态||1-6|
 |loanSn|否|string|订单号|||
 |pageNumber|否|int|页码|1|大于0|
