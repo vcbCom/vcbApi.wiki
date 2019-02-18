@@ -81,8 +81,8 @@ POST /v1/api/kushen/loan/apply/init
 |minLoanDays|string|最小借款天数|
 |interestRate|string|利率|
 |interestRatePercent|string|利率百分比|
-|minLoanInterestPercent|最小借款利息百分比|
-|varietyList|lit|允许质押|
+|minLoanInterestPercent|string|最小借款利息百分比|
+|varietyList|list|允许质押|
 
 **允许质押varietyList**
 
