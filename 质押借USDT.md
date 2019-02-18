@@ -3,6 +3,7 @@
 | ---|---| ---- | ---- |---- | ---  |
 | 允许质押的币种 | [/v1/api/kushen/loan/variety/list](#允许质押的币种)|API|POST  Content-Type:application-json|允许质押的币种|Y|
 | 借币申请初始化 | [/v1/api/kushen/loan/apply/init](#借币申请初始化)|API|POST  Content-Type:application-json|借币申请初始化|Y|
+| 借币利率 | [/v1/api/kushen/loan/apply/interest](#借币利率)|API|POST  Content-Type:application-json|借币利率|Y|
 | 借币申请 | [/v1/api/kushen/loan/apply](#借币申请)|API|POST Content-Type:application-json|借币申请|Y|
 | 用户还款 | [/v1/api/kushen/loan/return](#用户还款)|API|POST Content-Type:application-json|用户还款|Y|
 | 追加保证金 | [/v1/api/kushen/loan/deposit/add](#追加保证金)|API|POST Content-Type:application-json|追加保证金|Y|
@@ -48,6 +49,110 @@ POST /v1/api/kushen/loan/variety/list
         "name":"比特币",
         "varietyCode":"btc"
     }],
+    "code": 200,
+    "msg": null
+}
+```
+
+## <a name="借币申请初始化">借币申请初始化</a>
+
+```
+POST /v1/api/kushen/loan/apply/init
+```
+### 请求参数:
+|参数名称|是否必须|类型|描述|默认值|取值范围
+|---|---|----|----|---|---|
+|varietyCode|是|string|币种编码||btc...|
+
+### 响应数据:
+
+|参数名称|是否必须|类型|描述
+|---|---|----|----|
+|code|是|int|调用状态，成功 code = 200 |
+|body|是|list| 消息体 |
+|msg |否|string| 错误信息|
+
+**body的数据**
+
+|参数名称|类型|描述
+|---|----|----|
+|price|string|USDT市价|
+|loanPrice|string|质押价格(1个币借多少USDT)|
+|minLoanDays|string|最小借款天数|
+|interestRate|string|利率|
+|interestRatePercent|string|利率百分比|
+|minLoanInterestPercent|最小借款利息百分比|
+|varietyList|lit|允许质押|
+
+**允许质押varietyList**
+
+|参数名称|类型|描述
+|---|----|----|
+|name|string|名称|
+|varietyCode|string|币种编码|
+
+### 请求示例:
+```
+{
+    "varietyCode":"btc"
+}
+```
+### 响应示例:
+```
+{
+    "body":{
+        "varietyList":[{
+            "name":"比特币",
+            "varietyCode":"btc"
+        }],
+        "price":"6.9",
+        "loanPrice":"100",
+        "minLoanDays":"3",
+        "interestRate":"0.03",
+        "interestRatePercent":"3",
+        "minLoanInterestPercent":"6"
+    }
+    "code": 200,
+    "msg": null
+}
+```
+
+## <a name="借币利率">借币利率</a>
+
+```
+POST /v1/api/kushen/loan/apply/interest
+```
+### 请求参数:
+|参数名称|是否必须|类型|描述|默认值|取值范围
+|---|---|----|----|---|---|
+|varietyCode|是|string|币种编码||btc...|
+
+### 响应数据:
+
+|参数名称|是否必须|类型|描述
+|---|---|----|----|
+|code|是|int|调用状态，成功 code = 200 |
+|body|是|list| 消息体 |
+|msg |否|string| 错误信息|
+
+**body的数据**
+
+|参数名称|类型|描述
+|---|----|----|
+|interestRate|string|利率|
+
+### 请求示例:
+```
+{
+    "varietyCode":"btc"
+}
+```
+### 响应示例:
+```
+{
+    "body":{
+        "interestRate":"0.03"
+    }
     "code": 200,
     "msg": null
 }
