@@ -3,7 +3,7 @@
 | ---|---| ---- | ---- |---- | ---  |
 | 允许质押的币种 | [/v1/api/kushen/loan/variety/list](#允许质押的币种)|API|POST  Content-Type:application-json|允许质押的币种|Y|
 | 借币申请初始化 | [/v1/api/kushen/loan/apply/init](#借币申请初始化)|API|POST  Content-Type:application-json|借币申请初始化|Y|
-| 借币利率 | [/v1/api/kushen/loan/apply/interest](#借币利率)|API|POST  Content-Type:application-json|借币利率|Y|
+| 借币利率 | [/v1/api/kushen/loan/interest](#借币利率)|API|POST  Content-Type:application-json|借币利率|Y|
 | 借币申请 | [/v1/api/kushen/loan/apply](#借币申请)|API|POST Content-Type:application-json|借币申请|Y|
 | 用户还款 | [/v1/api/kushen/loan/return](#用户还款)|API|POST Content-Type:application-json|用户还款|Y|
 | 追加保证金 | [/v1/api/kushen/loan/deposit/add](#追加保证金)|API|POST Content-Type:application-json|追加保证金|Y|
@@ -120,7 +120,7 @@ POST /v1/api/kushen/loan/apply/init
 ## <a name="借币利率">借币利率</a>
 
 ```
-POST /v1/api/kushen/loan/apply/interest
+POST /v1/api/kushen/loan/interest
 ```
 ### 请求参数:
 |参数名称|是否必须|类型|描述|默认值|取值范围
