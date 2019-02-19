@@ -3,6 +3,7 @@
 | ---|---| ---- | ---- |---- | ---  |
 | 允许质押的币种 | [/v1/api/kushen/loan/variety/list](#允许质押的币种)|API|POST  Content-Type:application-json|允许质押的币种|Y|
 | 借币申请初始化 | [/v1/api/kushen/loan/apply/init](#借币申请初始化)|API|POST  Content-Type:application-json|借币申请初始化|Y|
+| 质押借贷比例 | [/v1/api/kushen/loan/rate](#质押借贷比例)|API|POST  Content-Type:application-json|质押借贷比例|Y|
 | 借币利率 | [/v1/api/kushen/loan/interest](#借币利率)|API|POST  Content-Type:application-json|借币利率|Y|
 | 借币申请 | [/v1/api/kushen/loan/apply](#借币申请)|API|POST Content-Type:application-json|借币申请|Y|
 | 用户还款 | [/v1/api/kushen/loan/return](#用户还款)|API|POST Content-Type:application-json|用户还款|Y|
@@ -62,7 +63,7 @@ POST /v1/api/kushen/loan/apply/init
 ### 请求参数:
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
-|varietyCode|是|string|币种编码||btc...|
+|varietyCode|否|string|币种编码||btc...(为空则返回所有可质押币种数据)|
 
 ### 响应数据:
 
@@ -76,20 +77,15 @@ POST /v1/api/kushen/loan/apply/init
 
 |参数名称|类型|描述
 |---|----|----|
-|price|string|USDT市价|
+|varietyCode|string|质押币种|
+|price|string|质押币种市价|
 |loanPrice|string|质押价格(1个币借多少USDT)|
 |minLoanDays|string|最小借款天数|
 |interestRate|string|利率|
 |interestRatePercent|string|利率百分比|
 |minLoanInterestPercent|string|最小借款利息百分比|
-|varietyList|list|允许质押|
-
-**允许质押varietyList**
-
-|参数名称|类型|描述
-|---|----|----|
-|name|string|名称|
-|varietyCode|string|币种编码|
+|pledgeMin|string|最小质押数量|
+|pledgeMaxRate|string|质押借贷比例|
 
 ### 请求示例:
 ```
@@ -100,18 +96,17 @@ POST /v1/api/kushen/loan/apply/init
 ### 响应示例:
 ```
 {
-    "body":{
-        "varietyList":[{
-            "name":"比特币",
-            "varietyCode":"btc"
-        }],
+    "body":[{
+        "varietyCode":"btc",
         "price":"6.9",
         "loanPrice":"100",
         "minLoanDays":"3",
         "interestRate":"0.03",
         "interestRatePercent":"3",
         "minLoanInterestPercent":"6"
-    }
+        "pledgeMin":"0.1",
+        "pledgeMaxRate":"0.5"
+    }],
     "code": 200,
     "msg": null
 }
@@ -132,7 +127,7 @@ POST /v1/api/kushen/loan/interest
 |参数名称|是否必须|类型|描述
 |---|---|----|----|
 |code|是|int|调用状态，成功 code = 200 |
-|body|是|list| 消息体 |
+|body|是|json| 消息体 |
 |msg |否|string| 错误信息|
 
 **body的数据**
@@ -152,6 +147,49 @@ POST /v1/api/kushen/loan/interest
 {
     "body":{
         "interestRate":"0.03"
+    }
+    "code": 200,
+    "msg": null
+}
+```
+
+## <a name="质押借贷比例">质押借贷比例</a>
+
+```
+POST /v1/api/kushen/loan/rate
+```
+### 请求参数:
+|参数名称|是否必须|类型|描述|默认值|取值范围
+|---|---|----|----|---|---|
+|varietyCode|是|string|币种编码||btc...|
+
+### 响应数据:
+
+|参数名称|是否必须|类型|描述
+|---|---|----|----|
+|code|是|int|调用状态，成功 code = 200 |
+|body|是|json| 消息体 |
+|msg |否|string| 错误信息|
+
+**body的数据**
+
+|参数名称|类型|描述
+|---|----|----|
+|pledgeMin|string|最小质押数量|
+|pledgeMaxRate|string|质押借贷比例|
+
+### 请求示例:
+```
+{
+    "varietyCode":"btc"
+}
+```
+### 响应示例:
+```
+{
+    "body":{
+        "pledgeMin":"0.1",
+        "pledgeMaxRate":"0.5"
     }
     "code": 200,
     "msg": null
