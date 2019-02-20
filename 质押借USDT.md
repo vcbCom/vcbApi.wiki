@@ -177,6 +177,7 @@ POST /v1/api/kushen/loan/rate
 |---|----|----|
 |pledgeMin|string|最小质押数量|
 |pledgeMaxRate|string|质押借贷比例|
+|pledgeMinCurrency|string|抵押借款最小现金金额|
 
 ### 请求示例:
 ```
