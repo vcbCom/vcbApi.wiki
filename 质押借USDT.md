@@ -398,6 +398,7 @@ POST /v1/api/kushen/loan/list
 |depositVarietyPrice|string|质押价格|
 |depositForcePrice|string|强制平仓价格|
 |riskRate|string|风险率|
+|riskType|int|风险类型 1正常 2预警线之下 3平仓线之下|
 |riskRateLevel|int|风险等级1 2 3 4 5|
 |riskRateLabel|string|风险比率对应的文字|
 |loanDay|int|借款天数|
@@ -466,6 +467,7 @@ POST /v1/api/kushen/loan/list
             "riskRate":"0.33",
             "riskRateLabel":"中等风险",
             "riskRateLevel":3,
+            "riskType":1,
             "recordList":[{
                 "createTime":1547261380,
                 "amount":"12.02",
@@ -507,6 +509,7 @@ POST /v1/api/kushen/loan/detail
 |depositVarietyPrice|string|质押价格|
 |depositForcePrice|string|强制平仓价格|
 |riskRate|string|风险率|
+|riskType|int|风险类型 1正常 2预警线之下 3平仓线之下|
 |riskRateLevel|int|风险等级1 2 3 4 5|
 |riskRateLabel|string|风险比率对应的文字|
 |loanDay|int|借款天数|
@@ -577,6 +580,7 @@ POST /v1/api/kushen/loan/detail
         "riskRate":"0.33",
         "riskRateLabel":"中等风险",
         "riskRateLevel":3,
+        "riskType":1,
         "recordList":[{
             "createTime":1547261380,
             "amount":"12.02",
