@@ -412,6 +412,7 @@ POST /v1/api/kushen/loan/list
 |loanInterestPercent|string|借款利率百分比|
 |allReturnTotal|string|本息合计|
 |returnedTotal|string|已还总额|
+|depositAddAmount|string|如果追加保证金，应该追加多少|
 |shouldReturnTotal|string|应还总额|
 |status|int|订单状态 1申请中 2待还款 3已完成 4已完成取消（用户取消 平台取消）5已完成平仓中 6已完成已平仓|
 |cancelType|int|取消类型 1用户取消 2平台取消|
@@ -460,6 +461,7 @@ POST /v1/api/kushen/loan/list
             "loanAmount":"53241",
             "allReturnTotal":"53341,
             "returnedTotal":"0",
+            "depositAddAmount":"0",
             "shouldReturnTotal":"53341",
             "riskRate":"0.33",
             "riskRateLabel":"中等风险",
@@ -519,6 +521,7 @@ POST /v1/api/kushen/loan/detail
 |loanInterestPercent|string|借款利率百分比|
 |allReturnTotal|string|本息合计|
 |returnedTotal|string|已还总额|
+|depositAddAmount|string|如果追加保证金，应该追加多少|
 |shouldReturnTotal|string|应还总额|
 |status|int|订单状态 1申请中 2待还款 3已完成 4已完成取消（用户取消 平台取消）5已完成平仓中 6已完成已平仓|
 |cancelType|int|取消类型 1用户取消 2平台取消|
@@ -569,6 +572,7 @@ POST /v1/api/kushen/loan/detail
         "loanAmount":"53241",
         "allReturnTotal":"53341,
         "returnedTotal":"0",
+        "depositAddAmount":"0",
         "shouldReturnTotal":"53341",
         "riskRate":"0.33",
         "riskRateLabel":"中等风险",
