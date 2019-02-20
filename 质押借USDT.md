@@ -359,7 +359,7 @@ POST /v1/api/kushen/loan/list
 |---|---|----|----|---|---|
 |openid|是|string|第三方id|||
 |depositVarietyCode|否|string|抵押币种|
-|status|否|int|订单状态||1-6|
+|status|否|int|订单状态||1-3|
 |loanSn|否|string|订单号|||
 |pageNumber|否|int|页码|1|大于0|
 |pageSize|否|int|每页数量|10|大于0|
@@ -371,10 +371,7 @@ POST /v1/api/kushen/loan/list
 |---|----|
 |1|申请中|
 |2|待还款|
-|3|已完成|
-|4|已完成取消|
-|5|已完成平仓中|
-|6|已完成已平仓|
+|3|已完成（包含已完成 已取消 已平仓 平仓中）|
 
 ### 响应数据:
 
