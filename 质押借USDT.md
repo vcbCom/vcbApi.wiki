@@ -37,7 +37,7 @@ POST /v1/api/kushen/loan/variety/list
 |---|----|----|
 |name|string|币种名称:比特币|
 |varietyCode|string|币种编码:btc|
-|isValid|boolean|是否有效|
+|isPledge|boolean|是否允许质押 true有效 false |
 
 ### 请求示例:
 ```
@@ -49,7 +49,8 @@ POST /v1/api/kushen/loan/variety/list
 {
     "body":[{
         "name":"比特币",
-        "varietyCode":"btc"
+        "varietyCode":"btc",
+        "isPledge":true
     }],
     "code": 200,
     "msg": null
