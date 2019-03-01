@@ -37,6 +37,7 @@ POST /v1/api/kushen/loan/variety/list
 |---|----|----|
 |name|string|币种名称:比特币|
 |varietyCode|string|币种编码:btc|
+|isValid|boolean|是否有效|
 
 ### 请求示例:
 ```
