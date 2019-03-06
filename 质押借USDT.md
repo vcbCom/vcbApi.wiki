@@ -540,6 +540,7 @@ POST /v1/api/kushen/loan/detail
 |type|int|1还款 2追加保证金 3取消申请 4系统平仓 5平仓清算 6归还欠款|
 |varietyCode|string|币种|
 |amount|string|数量|
+|amountTyoe|int|数量类型：0其他，1保证金，2借款，3利息|
 |forceClearTotal|timestamp|平仓总额|
 |forceClearPrice|string|平仓价格|
 |forceClearAmount|string|平仓数量|
@@ -586,6 +587,7 @@ POST /v1/api/kushen/loan/detail
         "recordList":[{
             "createTime":1547261380,
             "amount":"12.02",
+            "amountTyoe":1,
             "type": 1,
             "varietyCode":"usdt"
         }]
