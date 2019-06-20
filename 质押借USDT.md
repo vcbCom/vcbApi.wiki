@@ -67,6 +67,7 @@ POST /v1/api/kushen/loan/apply/init
 ### 请求参数:
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
+|openid|是|string|第三方id|||
 |varietyCode|否|string|币种编码||btc...(为空则返回所有可质押币种数据)|
 
 ### 响应数据:
@@ -94,6 +95,7 @@ POST /v1/api/kushen/loan/apply/init
 ### 请求示例:
 ```
 {
+    "openid":"xxx",
     "varietyCode":"btc"
 }
 ```
@@ -124,6 +126,7 @@ POST /v1/api/kushen/loan/interest
 ### 请求参数:
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
+|openid|是|string|第三方id|||
 |varietyCode|是|string|币种编码||btc...|
 
 ### 响应数据:
@@ -143,6 +146,7 @@ POST /v1/api/kushen/loan/interest
 ### 请求示例:
 ```
 {
+    "openid":"xxx",
     "varietyCode":"btc"
 }
 ```
@@ -165,6 +169,7 @@ POST /v1/api/kushen/loan/rate
 ### 请求参数:
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
+|openid|是|string|第三方id|||
 |varietyCode|是|string|币种编码||btc...|
 
 ### 响应数据:
@@ -186,6 +191,7 @@ POST /v1/api/kushen/loan/rate
 ### 请求示例:
 ```
 {
+    "openid":"xxx",
     "varietyCode":"btc"
 }
 ```
