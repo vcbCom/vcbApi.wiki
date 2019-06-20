@@ -22,6 +22,7 @@ POST /v1/api/kushen/loan/variety/list
 ### 请求参数:
 |参数名称|是否必须|类型|描述|默认值|取值范围
 |---|---|----|----|---|---|
+|openid|是|string|第三方id|||
 
 ### 响应数据:
 
@@ -42,6 +43,7 @@ POST /v1/api/kushen/loan/variety/list
 ### 请求示例:
 ```
 {
+    "openid":"xxx"
 }
 ```
 ### 响应示例:
